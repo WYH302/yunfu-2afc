@@ -1,0 +1,98 @@
+[
+  {
+    "pair_id": "YF01_Baida_Emerald",
+    "source": "RealStone-28 (Yunfu Factory)",
+    "archetype": "A1",
+    "title_cn": "云浮原石 #1 · 百达翡翠 (3200×1800 mm)",
+    "order_cn": "A1 客厅 3×2 背景墙 + 8 块楼梯踏步 + 三角拼花",
+    "baseline_name": "PackingSolver (Official C++)",
+    "img_ours": "imgs/p01_d1.jpg",
+    "img_baseline": "imgs/p01_d2.jpg",
+    "ov_ours": "imgs/p01_o1.jpg",
+    "ov_baseline": "imgs/p01_o2.jpg"
+  },
+  {
+    "pair_id": "YF02_Italian_White_Gold",
+    "source": "RealStone-28 (Yunfu Factory)",
+    "archetype": "A2",
+    "title_cn": "云浮原石 #2 · 意大利白金沙 (3200×1800 mm)",
+    "order_cn": "A2 中式 1×4 四联屏 + 5 块飘窗板 + 六边形拼花",
+    "baseline_name": "PackingSolver (Official C++)",
+    "img_ours": "imgs/p02_d1.jpg",
+    "img_baseline": "imgs/p02_d2.jpg",
+    "ov_ours": "imgs/p02_o1.jpg",
+    "ov_baseline": "imgs/p02_o2.jpg"
+  },
+  {
+    "pair_id": "YF03_Calacatta_Yudu_White",
+    "source": "RealStone-28 (Yunfu Factory)",
+    "archetype": "A3",
+    "title_cn": "云浮原石 #3 · 鱼肚白 (2920×2040 mm)",
+    "order_cn": "A3 挖孔中岛台面 + 圆形茶几 + 挡水条 + 垫砖",
+    "baseline_name": "PackingSolver (Official C++)",
+    "img_ours": "imgs/p03_d1.jpg",
+    "img_baseline": "imgs/p03_d2.jpg",
+    "ov_ours": "imgs/p03_o1.jpg",
+    "ov_baseline": "imgs/p03_o2.jpg"
+  },
+  {
+    "pair_id": "yunfu_luxury_01",
+    "source": "YunfuPoly-24",
+    "archetype": "A1",
+    "title_cn": "工程样板 #4 · 翡翠山水玉 (3000×1800 mm)",
+    "order_cn": "A1 客厅 3×2 背景墙 + 8 块楼梯踏步 + 三角拼花",
+    "baseline_name": "PackingSolver (Official C++)",
+    "img_ours": "imgs/p04_d1.jpg",
+    "img_baseline": "imgs/p04_d2.jpg",
+    "ov_ours": "imgs/p04_o1.jpg",
+    "ov_baseline": "imgs/p04_o2.jpg"
+  },
+  {
+    "pair_id": "yunfu_luxury_06",
+    "source": "YunfuPoly-24",
+    "archetype": "A2",
+    "title_cn": "工程样板 #5 · 雪花白山水纹 (3000×1800 mm)",
+    "order_cn": "A2 中式 1×4 四联屏 + 5 块飘窗板 + 六边形拼花",
+    "baseline_name": "PackingSolver (Official C++)",
+    "img_ours": "imgs/p05_d1.jpg",
+    "img_baseline": "imgs/p05_d2.jpg",
+    "ov_ours": "imgs/p05_o1.jpg",
+    "ov_baseline": "imgs/p05_o2.jpg"
+  },
+  {
+    "pair_id": "yunfu_luxury_13",
+    "source": "YunfuPoly-24",
+    "archetype": "A4",
+    "title_cn": "工程样板 #6 · 翠玉大堂奢石 (3000×1800 mm)",
+    "order_cn": "A4 酒店大堂 2×2 田字地拼 + 6 块门槛石 + 三角拼花",
+    "baseline_name": "PackingSolver (Official C++)",
+    "img_ours": "imgs/p06_d1.jpg",
+    "img_baseline": "imgs/p06_d2.jpg",
+    "ov_ours": "imgs/p06_o1.jpg",
+    "ov_baseline": "imgs/p06_o2.jpg"
+  },
+  {
+    "pair_id": "yunfu_luxury_17",
+    "source": "YunfuPoly-24",
+    "archetype": "A5",
+    "title_cn": "工程样板 #7 · 琥珀流云奢石 (3000×1800 mm)",
+    "order_cn": "A5 双盆 1×2 连纹洗手台 + 6 块护墙板 + 六边形拼花",
+    "baseline_name": "PackingSolver (Official C++)",
+    "img_ours": "imgs/p07_d1.jpg",
+    "img_baseline": "imgs/p07_d2.jpg",
+    "ov_ours": "imgs/p07_o1.jpg",
+    "ov_baseline": "imgs/p07_o2.jpg"
+  },
+  {
+    "pair_id": "yunfu_luxury_21",
+    "source": "YunfuPoly-24",
+    "archetype": "A6",
+    "title_cn": "工程样板 #8 · 水墨熊猫白 (3000×1800 mm)",
+    "order_cn": "A6 L形茶室吧台 + 6 块顺纹踏步板 + 防滑小地砖",
+    "baseline_name": "PackingSolver (Official C++)",
+    "img_ours": "imgs/p08_d1.jpg",
+    "img_baseline": "imgs/p08_d2.jpg",
+    "ov_ours": "imgs/p08_o1.jpg",
+    "ov_baseline": "imgs/p08_o2.jpg"
+  }
+]

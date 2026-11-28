@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+<title>云浮天然石材排板工艺盲测（微信点开即评）</title>
+<style>
+  :root {
+    --bg: #eef2f6; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --accent: #1d4ed8; --accent-soft: #eff6ff; --border: #cbd5e1; --ok: #047857;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5; overflow-x: hidden;
+  }
+  .wrap { width: 100%; max-width: 1900px; margin: 0 auto; padding: 10px 10px 44px; }
+  .intro-wrap { max-width: 720px; margin: 12px auto; }
+  .header {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 18px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .header h1 { margin: 0 0 8px; font-size: 20px; color: #0f172a; }
+  .header p { margin: 0; font-size: 15px; color: var(--muted); }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill { background: #e2e8f0; color: #1e293b; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+  label.fld { display: block; font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 5px; }
+  input[type="text"], input[type="number"], select {
+    width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; background: #fff;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 12px 22px; border-radius: 10px; border: none; min-height: 48px;
+    background: var(--accent); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .btn:hover { background: #1e40af; }
+  .btn-sec { background: #334155; }
+  .btn-ok { background: var(--ok); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-full { width: 100%; }
+
+  /* Trial View */
+  .progress-bar { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;
+  }
+  .trial-title { font-size: 19px; font-weight: 800; color: #0f172a; }
+  .trial-sub { font-size: 14px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .view-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ctrl-btn {
+    padding: 8px 12px; font-size: 14px; font-weight: 700; border-radius: 8px;
+    border: 1.5px solid #cbd5e1; background: #f8fafc; color: #1e293b; cursor: pointer;
+  }
+  .ctrl-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .ctrl-btn.compare { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+  /* Responsive Full-Bleed Grid: Side-by-side on Desktop (>960px), Giant Full-Width Stack on Phone! */
+  .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 14px; }
+  .ab-grid.stacked { grid-template-columns: 1fr; max-width: 1460px; margin-left: auto; margin-right: auto; }
+  @media (max-width: 960px) {
+    .wrap { padding: 6px 6px 36px; }
+    .card { padding: 12px 10px; border-radius: 10px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .ab-grid { grid-template-columns: 1fr; gap: 10px; }
+    .desktop-only { display: none !important; }
+    .trial-title { font-size: 17px; }
+  }
+
+  .ab-box {
+    border: 3px solid var(--border); border-radius: 12px; padding: 6px; background: #f8fafc;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .ab-box.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(29,78,216,0.16); }
+  .ab-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding: 2px 4px; }
+  .ab-label { font-weight: 800; font-size: 17px; color: #0f172a; }
+  .ab-box.selected .ab-label { color: var(--accent); }
+  .img-stage { position: relative; overflow: hidden; border-radius: 8px; background: #1e293b; border: 1px solid #94a3b8; }
+  .ab-box img { width: 100%; height: auto; display: block; }
+  .zoom-btn {
+    font-size: 13.5px; font-weight: 700; color: #fff; background: #1e293b;
+    border: none; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  }
+
+  .q-panel {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;
+    padding: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+  }
+  .q-block { display: flex; flex-direction: column; gap: 8px; }
+  .q-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt-chip {
+    padding: 10px 14px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff;
+    font-size: 15px; font-weight: 700; cursor: pointer; user-select: none; min-height: 44px;
+    display: inline-flex; align-items: center;
+  }
+  .opt-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+
+  /* Full-screen touch/zoom lightbox */
+  .modal {
+    display: none; position: fixed; inset: 0; background: #0b1120; z-index: 9999;
+    flex-direction: column; padding: 8px 10px;
+  }
+  .modal.open { display: flex; }
+  .modal-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    padding-bottom: 8px; border-bottom: 1px solid #334155; color: #f8fafc;
+  }
+  .modal-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .m-btn {
+    padding: 8px 12px; border-radius: 8px; border: 1.5px solid #475569;
+    background: #1e293b; color: #f8fafc; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .m-btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  .m-btn.close { background: #dc2626; border-color: #f87171; }
+  .modal-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; align-items: flex-start; justify-content: center; padding: 10px 2px; }
+  .modal-single img { max-width: none; border-radius: 6px; transition: width 0.15s ease; }
+  .modal-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  @media (max-width: 820px) { .modal-dual { grid-template-columns: 1fr; } }
+  .modal-dual .m-cap { color: #e2e8f0; font-weight: 800; font-size: 15px; text-align: center; margin-bottom: 4px; }
+  .modal-dual img { width: 100%; height: auto; border-radius: 6px; }
+  .status-banner {
+    padding: 12px 14px; border-radius: 10px; font-size: 15px; font-weight: 700; margin: 12px 0;
+  }
+  .status-ok { background: #ecfdf5; color: #065f46; border: 1.5px solid #6ee7b7; }
+  .status-warn { background: #fffbeb; color: #92400e; border: 1.5px solid #fcd34d; }
+  textarea.summary-box { width: 100%; height: 155px; font-family: monospace; font-size: 12.5px; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; margin-top: 8px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="introWrap" class="intro-wrap">
+    <div class="header">
+      <h1>云浮天然石材排板工艺双盲评估</h1>
+      <p>师傅您好！手机点开即可直接看图评选，全程约 <strong>3 分钟</strong>。系统将以<strong>随机顺序</strong>展示 8 组天然石材的两种排版方案（<strong>两套方案出材率完全一致</strong>，已隐去所有算法名称）。请凭车间实操经验，选出纹路更连贯、更好切、更能卖高价的方案。</p>
+      <div class="badge-row">
+        <span class="pill">手机微信直接点开</span>
+        <span class="pill">大图高清 · 支持双指放大</span>
+        <span class="pill">点完自动提交回收</span>
+      </div>
+    </div>
+
+    <div id="introCard" class="card">
+      <h2 style="margin:0 0 8px;font-size:18px;">填一下称呼和工龄即可开始（支持匿名）</h2>
+      <div class="form-grid">
+        <div>
+          <label class="fld">您的称呼或代号</label>
+          <input id="expName" type="text" placeholder="例如：陈师傅 / 匿名01" />
+        </div>
+        <div>
+          <label class="fld">主要岗位</label>
+          <select id="expRole">
+            <option value="资深排板师/工艺师傅">资深排板师 / 工艺师傅</option>
+            <option value="石材厂负责人/老板">石材厂负责人 / 老板</option>
+            <option value="桥切/五轴水刀机台技师">桥切 / 五轴水刀机台技师</option>
+            <option value="高端石材设计师/销售总监">高端石材设计师 / 销售总监</option>
+            <option value="其他石材从业者">其他石材从业者</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld">石材行业工龄（年）</label>
+          <input id="expYears" type="number" min="0" max="60" value="8" />
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <button id="startBtn" class="btn btn-full" onclick="startTest()">开始看图评估（共 8 组） →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trial View -->
+  <div id="trialCard" class="card hidden">
+    <div class="progress-bar"><div id="progFill" class="progress-fill" style="width:0%"></div></div>
+    <div class="top-bar">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="trialCounter" style="background:#1d4ed8;color:#fff;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:800;"></span>
+          <span id="trialTitle" class="trial-title"></span>
+        </div>
+        <div id="trialOrder" class="trial-sub"></div>
+      </div>
+      <div class="view-controls">
+        <button id="modeDryBtn" class="ctrl-btn active" onclick="setImgMode('dry')">🖼 干铺成品图</button>
+        <button id="modeOvBtn" class="ctrl-btn" onclick="setImgMode('ov')">📐 大板下料图</button>
+        <button id="layoutSideBtn" class="ctrl-btn active desktop-only" onclick="setLayout('side')">左右并排</button>
+        <button id="layoutStackBtn" class="ctrl-btn desktop-only" onclick="setLayout('stack')">上下超大满屏</button>
+        <button class="ctrl-btn compare" onclick="openZoom('A', false)">🔍 全屏 A/B 切换放大</button>
+      </div>
+    </div>
+
+    <div id="abGrid" class="ab-grid">
+      <div id="boxA" class="ab-box" onclick="chooseSide('A')">
+        <div class="ab-head">
+          <span class="ab-label">方案 A（点图选中）</span>
+          <button class="zoom-btn" onclick="event.stopPropagation(); openZoom('A', false)">🔍 放大看细节</button>
+        </div>
+        <div class="img-stage"><img id="imgA" alt="方案A" loading="eager" /></div>
+      </div>
+      <div id="boxB" class="ab-box" onclick="chooseSide('B')">
+        <div class="ab-head">
+          <span class="ab-label">方案 B（点图选中）</span>
+          <button class="zoom-btn" onclick="event.stopPropagation(); openZoom('B', false)">🔍 放大看细节</button>
+        </div>
+        <div class="img-stage"><img id="imgB" alt="方案B" loading="eager" /></div>
+      </div>
+    </div>
+
+    <div class="q-panel">
+      <div class="q-block">
+        <div class="q-title">1. 哪套方案纹路更连贯、主纹更居中、踏步更顺纹？（必选）</div>
+        <div class="opt-row">
+          <div id="prefA" class="opt-chip" onclick="chooseSide('A')">✔ 方案 A 更优</div>
+          <div id="prefB" class="opt-chip" onclick="chooseSide('B')">✔ 方案 B 更优</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">2. 所选方案在工厂出货价上大概能多卖多少？（必选）</div>
+        <div class="opt-row" id="wtpRow">
+          <div class="opt-chip" onclick="chooseWtp('0% (无明显差价)')">0%（无差价）</div>
+          <div class="opt-chip" onclick="chooseWtp('+10%~20%')">+10% ~ 20%</div>
+          <div class="opt-chip" onclick="chooseWtp('+30%~50%')">+30% ~ 50%</div>
+          <div class="opt-chip" onclick="chooseWtp('+50%以上 (工程精品价)')">+50% 以上</div>
+        </div>
+      </div>
+      <div class="q-block">
+        <div class="q-title">3. 所选方案在桥切/水刀车间的实际加工难度？（必选）</div>
+        <div class="opt-row" id="fabRow">
+          <div class="opt-chip" onclick="chooseFab('可直接下料生产')">可直接下料生产</div>
+          <div class="opt-chip" onclick="chooseFab('微调余量后可生产')">微调余量后可生产</div>
+          <div class="opt-chip" onclick="chooseFab('加工难度较大')">加工难度较大</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button id="prevBtn" class="btn btn-sec" onclick="prevTrial()">← 上一组</button>
+      <button id="nextBtn" class="btn" onclick="nextTrial()" disabled>下一组 →</button>
+    </div>
+  </div>
+
+  <!-- Done View -->
+  <div id="doneCard" class="card intro-wrap hidden">
+    <h2 style="margin:0 0 8px;color:var(--ok);font-size:22px;">✔ 全部 8 组评估已完成！辛苦师傅啦！</h2>
+    <div id="submitBanner" class="status-banner status-ok">最后一步（二选一即可）：点下方绿色按钮<strong>一键复制</strong>粘贴发回微信，或者<strong>直接手机截屏这一页</strong>发回微信！</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0;">
+      <button class="btn btn-ok btn-full" style="min-height:56px;font-size:18px;" onclick="copyWeChat()">📋 点这里一键复制结果 → 发回微信</button>
+      <div id="copyStatus" style="font-size:15.5px;color:var(--ok);font-weight:800;text-align:center;min-height:22px;"></div>
+    </div>
+    <div id="visualSummary" style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.65;"></div>
+    <details style="margin-top:10px;">
+      <summary style="font-size:13.5px;color:var(--muted);cursor:pointer;font-weight:700;">展开纯文本 / 下载 JSON 备份（可选）</summary>
+      <textarea id="summaryBox" class="summary-box" readonly></textarea>
+      <button class="btn btn-sec" style="margin-top:8px;" onclick="downloadJSON()">⬇ 下载 JSON 备份文件</button>
+    </details>
+  </div>
+</div>
+
+<!-- Fullscreen Inspector -->
+<div id="zoomModal" class="modal">
+  <div class="modal-bar">
+    <div id="modalTitle" style="font-size:16px;font-weight:800;">高清全屏放大（可双指缩放或点按钮切换 A/B）</div>
+    <div class="modal-controls">
+      <button id="mBtnA" class="m-btn" onclick="setModalSide('A')">看 方案 A</button>
+      <button id="mBtnB" class="m-btn" onclick="setModalSide('B')">看 方案 B</button>
+      <button id="mBtnDual" class="m-btn desktop-only" onclick="setModalSide('DUAL')">并排对比</button>
+      <button id="mBtnDry" class="m-btn" onclick="setModalImgMode('dry')">干铺图</button>
+      <button id="mBtnOv" class="m-btn" onclick="setModalImgMode('ov')">大板图</button>
+      <button class="m-btn" onclick="stepZoom(-30)">－</button>
+      <button id="zoomPctLbl" class="m-btn" onclick="resetZoom()">100%</button>
+      <button class="m-btn" onclick="stepZoom(30)">＋</button>
+      <button class="m-btn close" onclick="closeZoom()">✕ 关闭</button>
+    </div>
+  </div>
+  <div id="modalBody" class="modal-body"></div>
+</div>
+
+<script>
+const RAW_PAIRS = [{"pair_id": "YF01_Baida_Emerald", "source": "RealStone-28 (Yunfu Factory)", "archetype": "A1", "title_cn": "云浮原石 #1 · 百达翡翠 (3200×1800 mm)", "order_cn": "A1 客厅 3×2 背景墙 + 8 块楼梯踏步 + 三角拼花", "baseline_name": "PackingSolver (Official C++)", "img_ours": "imgs/p01_d1.jpg", "img_baseline": "imgs/p01_d2.jpg", "ov_ours": "imgs/p01_o1.jpg", "ov_baseline": "imgs/p01_o2.jpg"}, {"pair_id": "YF02_Italian_White_Gold", "source": "RealStone-28 (Yunfu Factory)", "archetype": "A2", "title_cn": "云浮原石 #2 · 意大利白金沙 (3200×1800 mm)", "order_cn": "A2 中式 1×4 四联屏 + 5 块飘窗板 + 六边形拼花", "baseline_name": "PackingSolver (Official C++)", "img_ours": "imgs/p02_d1.jpg", "img_baseline": "imgs/p02_d2.jpg", "ov_ours": "imgs/p02_o1.jpg", "ov_baseline": "imgs/p02_o2.jpg"}, {"pair_id": "YF03_Calacatta_Yudu_White", "source": "RealStone-28 (Yunfu Factory)", "archetype": "A3", "title_cn": "云浮原石 #3 · 鱼肚白 (2920×2040 mm)", "order_cn": "A3 挖孔中岛台面 + 圆形茶几 + 挡水条 + 垫砖", "baseline_name": "PackingSolver (Official C++)", "img_ours": "imgs/p03_d1.jpg", "img_baseline": "imgs/p03_d2.jpg", "ov_ours": "imgs/p03_o1.jpg", "ov_baseline": "imgs/p03_o2.jpg"}, {"pair_id": "yunfu_luxury_01", "source": "YunfuPoly-24", "archetype": "A1", "title_cn": "工程样板 #4 · 翡翠山水玉 (3000×1800 mm)", "order_cn": "A1 客厅 3×2 背景墙 + 8 块楼梯踏步 + 三角拼花", "baseline_name": "PackingSolver (Official C++)", "img_ours": "imgs/p04_d1.jpg", "img_baseline": "imgs/p04_d2.jpg", "ov_ours": "imgs/p04_o1.jpg", "ov_baseline": "imgs/p04_o2.jpg"}, {"pair_id": "yunfu_luxury_06", "source": "YunfuPoly-24", "archetype": "A2", "title_cn": "工程样板 #5 · 雪花白山水纹 (3000×1800 mm)", "order_cn": "A2 中式 1×4 四联屏 + 5 块飘窗板 + 六边形拼花", "baseline_name": "PackingSolver (Official C++)", "img_ours": "imgs/p05_d1.jpg", "img_baseline": "imgs/p05_d2.jpg", "ov_ours": "imgs/p05_o1.jpg", "ov_baseline": "imgs/p05_o2.jpg"}, {"pair_id": "yunfu_luxury_13", "source": "YunfuPoly-24", "archetype": "A4", "title_cn": "工程样板 #6 · 翠玉大堂奢石 (3000×1800 mm)", "order_cn": "A4 酒店大堂 2×2 田字地拼 + 6 块门槛石 + 三角拼花", "baseline_name": "PackingSolver (Official C++)", "img_ours": "imgs/p06_d1.jpg", "img_baseline": "imgs/p06_d2.jpg", "ov_ours": "imgs/p06_o1.jpg", "ov_baseline": "imgs/p06_o2.jpg"}, {"pair_id": "yunfu_luxury_17", "source": "YunfuPoly-24", "archetype": "A5", "title_cn": "工程样板 #7 · 琥珀流云奢石 (3000×1800 mm)", "order_cn": "A5 双盆 1×2 连纹洗手台 + 6 块护墙板 + 六边形拼花", "baseline_name": "PackingSolver (Official C++)", "img_ours": "imgs/p07_d1.jpg", "img_baseline": "imgs/p07_d2.jpg", "ov_ours": "imgs/p07_o1.jpg", "ov_baseline": "imgs/p07_o2.jpg"}, {"pair_id": "yunfu_luxury_21", "source": "YunfuPoly-24", "archetype": "A6", "title_cn": "工程样板 #8 · 水墨熊猫白 (3000×1800 mm)", "order_cn": "A6 L形茶室吧台 + 6 块顺纹踏步板 + 防滑小地砖", "baseline_name": "PackingSolver (Official C++)", "img_ours": "imgs/p08_d1.jpg", "img_baseline": "imgs/p08_d2.jpg", "ov_ours": "imgs/p08_o1.jpg", "ov_baseline": "imgs/p08_o2.jpg"}];
+let trials = [], idx = 0, responses = [], sessionMeta = {};
+let imgMode = 'dry', layoutMode = 'side', modalSide = 'A', zoomPct = 100;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startTest() {
+  const name = (document.getElementById('expName').value || '').trim() || ('匿名师傅_' + Math.floor(1000 + Math.random() * 9000));
+  const role = document.getElementById('expRole').value;
+  const years = parseInt(document.getElementById('expYears').value || '0', 10);
+  sessionMeta = {
+    session_id: 'YF2AFC_' + Date.now(),
+    timestamp_iso: new Date().toISOString(),
+    respondent_name: name,
+    respondent_role: role,
+    experience_years: isNaN(years) ? 0 : years,
+    user_agent: navigator.userAgent,
+    protocol: 'Double-Blind 2AFC Web v2 (HD Clean Dry-Lay + Anonymized Slab Overlay, Equal Utilization)'
+  };
+  trials = shuffle(RAW_PAIRS).map((p, k) => {
+    const oursOnA = Math.random() < 0.5;
+    return {
+      trial_no: k + 1, pair_id: p.pair_id, source: p.source, archetype: p.archetype,
+      title_cn: p.title_cn, order_cn: p.order_cn, baseline_name: p.baseline_name,
+      side_ours: oursOnA ? 'A' : 'B',
+      dryA: oursOnA ? p.img_ours : p.img_baseline,
+      dryB: oursOnA ? p.img_baseline : p.img_ours,
+      ovA: oursOnA ? p.ov_ours : p.ov_baseline,
+      ovB: oursOnA ? p.ov_baseline : p.ov_ours
+    };
+  });
+  responses = trials.map(t => ({
+    trial_no: t.trial_no, pair_id: t.pair_id, source: t.source, archetype: t.archetype,
+    baseline_name: t.baseline_name, side_ours: t.side_ours,
+    chosen_side: null, chose_ours: null, wtp_premium: null, fabricability: null, elapsed_ms: 0
+  }));
+  idx = 0;
+  document.getElementById('introWrap').classList.add('hidden');
+  document.getElementById('trialCard').classList.remove('hidden');
+  renderTrial();
+}
+
+let trialStartTs = 0;
+function currentSrc(side, mode) {
+  const t = trials[idx];
+  const m = mode || imgMode;
+  if (m === 'ov') return side === 'A' ? t.ovA : t.ovB;
+  return side === 'A' ? t.dryA : t.dryB;
+}
+
+function preloadNext() {
+  if (idx + 1 < trials.length) {
+    const nt = trials[idx + 1];
+    [nt.dryA, nt.dryB].forEach(u => { const im = new Image(); im.src = u; });
+  }
+}
+
+function renderTrial() {
+  trialStartTs = Date.now();
+  const t = trials[idx];
+  document.getElementById('progFill').style.width = (((idx + 1) / trials.length) * 100) + '%';
+  document.getElementById('trialTitle').textContent = t.title_cn;
+  document.getElementById('trialOrder').textContent = '订单：' + t.order_cn;
+  document.getElementById('trialCounter').textContent = `第 ${idx + 1} / ${trials.length} 组`;
+  document.getElementById('imgA').src = currentSrc('A');
+  document.getElementById('imgB').src = currentSrc('B');
+  document.getElementById('prevBtn').disabled = (idx === 0);
+  document.getElementById('nextBtn').textContent = (idx === trials.length - 1) ? '提交评估结果 ✔' : '下一组 →';
+  syncSelectionUI();
+  preloadNext();
+}
+
+function setImgMode(m) {
+  imgMode = m;
+  document.getElementById('modeDryBtn').classList.toggle('active', m === 'dry');
+  document.getElementById('modeOvBtn').classList.toggle('active', m === 'ov');
+  document.getElementById('imgA').src = currentSrc('A');
+  document.getElementById('imgB').src = currentSrc('B');
+}
+function setLayout(l) {
+  layoutMode = l;
+  document.getElementById('layoutSideBtn').classList.toggle('active', l === 'side');
+  document.getElementById('layoutStackBtn').classList.toggle('active', l === 'stack');
+  document.getElementById('abGrid').classList.toggle('stacked', l === 'stack');
+}
+function syncSelectionUI() {
+  const r = responses[idx];
+  document.getElementById('boxA').classList.toggle('selected', r.chosen_side === 'A');
+  document.getElementById('boxB').classList.toggle('selected', r.chosen_side === 'B');
+  document.getElementById('prefA').classList.toggle('active', r.chosen_side === 'A');
+  document.getElementById('prefB').classList.toggle('active', r.chosen_side === 'B');
+  document.querySelectorAll('#wtpRow .opt-chip').forEach(el => {
+    const oc = el.getAttribute('onclick') || '';
+    el.classList.toggle('active', !!(r.wtp_premium && oc.includes(`'${r.wtp_premium}'`)));
+  });
+  document.querySelectorAll('#fabRow .opt-chip').forEach(el => {
+    el.classList.toggle('active', r.fabricability && el.textContent === r.fabricability);
+  });
+  document.getElementById('nextBtn').disabled = !(r.chosen_side && r.wtp_premium && r.fabricability);
+}
+
+function chooseSide(side) { responses[idx].chosen_side = side; responses[idx].chose_ours = (side === trials[idx].side_ours); syncSelectionUI(); }
+function chooseWtp(val) { responses[idx].wtp_premium = val; syncSelectionUI(); }
+function chooseFab(val) { responses[idx].fabricability = val; syncSelectionUI(); }
+function prevTrial() { if (idx > 0) { idx--; renderTrial(); window.scrollTo({top: 0, behavior: 'smooth'}); } }
+function nextTrial() {
+  responses[idx].elapsed_ms += (Date.now() - trialStartTs);
+  if (idx < trials.length - 1) { idx++; renderTrial(); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  else { finishTest(); }
+}
+
+function openZoom(side, dual) { modalSide = dual ? 'DUAL' : side; zoomPct = 100; document.getElementById('zoomModal').classList.add('open'); renderModal(); }
+function closeZoom() { document.getElementById('zoomModal').classList.remove('open'); }
+function setModalSide(s) { modalSide = s; renderModal(); }
+function setModalImgMode(m) { setImgMode(m); renderModal(); }
+function stepZoom(d) { zoomPct = Math.max(70, Math.min(250, zoomPct + d)); renderModal(); }
+function resetZoom() { zoomPct = 100; renderModal(); }
+
+function renderModal() {
+  const t = trials[idx];
+  document.getElementById('modalTitle').textContent = `${t.title_cn}（${imgMode === 'dry' ? '干铺成品' : '大板排版'}）`;
+  document.getElementById('mBtnA').classList.toggle('active', modalSide === 'A');
+  document.getElementById('mBtnB').classList.toggle('active', modalSide === 'B');
+  document.getElementById('mBtnDual').classList.toggle('active', modalSide === 'DUAL');
+  document.getElementById('mBtnDry').classList.toggle('active', imgMode === 'dry');
+  document.getElementById('mBtnOv').classList.toggle('active', imgMode === 'ov');
+  document.getElementById('zoomPctLbl').textContent = zoomPct + '%';
+  const body = document.getElementById('modalBody');
+  if (modalSide === 'DUAL') {
+    body.innerHTML = `<div class="modal-dual">
+      <div><div class="m-cap">方案 A</div><img src="${currentSrc('A')}" /></div>
+      <div><div class="m-cap">方案 B</div><img src="${currentSrc('B')}" /></div>
+    </div>`;
+  } else {
+    const wStyle = (zoomPct === 100) ? 'max-width:98vw;max-height:82vh;width:auto;height:auto;' : `width:${Math.round(9.5 * zoomPct)}px;height:auto;`;
+    body.innerHTML = `<div class="modal-single" style="text-align:center;">
+      <div style="color:#93c5fd;font-size:15px;font-weight:800;margin-bottom:6px;">当前查看：方案 ${modalSide}（点上方“看 方案 A / B”一键切换对比）</div>
+      <img src="${currentSrc(modalSide)}" style="${wStyle}" />
+    </div>`;
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('zoomModal').classList.contains('open')) return;
+  if (e.key === 'Escape') closeZoom();
+  else if (e.key.toLowerCase() === 'a') setModalSide('A');
+  else if (e.key.toLowerCase() === 'b') setModalSide('B');
+});
+
+function buildPayload() {
+  const wins = responses.filter(r => r.chose_ours).length;
+  return {
+    meta: sessionMeta,
+    summary: { total_trials: responses.length, ours_preference_count: wins, ours_preference_rate_pct: +(100.0 * wins / responses.length).toFixed(2) },
+    trials: responses
+  };
+}
+
+async function finishTest() {
+  document.getElementById('trialCard').classList.add('hidden');
+  document.getElementById('doneCard').classList.remove('hidden');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  const payload = buildPayload();
+  const lines = [
+    `【云浮石材排板双盲评估回收】`,
+    `专家：${payload.meta.respondent_name} | 岗位：${payload.meta.respondent_role} | 工龄：${payload.meta.experience_years}年`,
+    `编号：${payload.meta.session_id}`,
+    `盲测统计：Ours 优选 ${payload.summary.ours_preference_count}/${payload.summary.total_trials} (${payload.summary.ours_preference_rate_pct}%)`,
+    `--- 明细 ---`
+  ];
+  const cardRows = [
+    `<div style="font-weight:800;font-size:15px;color:#0f172a;margin-bottom:4px;">${payload.meta.respondent_name} · ${payload.meta.respondent_role}（工龄 ${payload.meta.experience_years} 年）</div>`,
+    `<div style="color:#047857;font-weight:800;margin-bottom:6px;">编号：${payload.meta.session_id} ｜ 统计：${payload.summary.ours_preference_count}/${payload.summary.total_trials}（${payload.summary.ours_preference_rate_pct}%）</div>`
+  ];
+  payload.trials.forEach(r => {
+    lines.push(`${r.trial_no}. ${r.pair_id}[${r.archetype}]: 选${r.chosen_side}(Ours=${r.side_ours},胜=${r.chose_ours?1:0}) | 溢价:${r.wtp_premium} | 加工:${r.fabricability}`);
+    cardRows.push(`<div style="border-top:1px dashed #cbd5e1;padding:3px 0;"><b>#${r.trial_no}</b> ${r.archetype} (${r.pair_id.slice(0,14)}): 选<b>${r.chosen_side}</b>[${r.chose_ours?'✓':'×'}] ｜ 溢价 ${r.wtp_premium} ｜ ${r.fabricability}</div>`);
+  });
+  document.getElementById('summaryBox').value = lines.join('\n');
+  document.getElementById('visualSummary').innerHTML = cardRows.join('');
+}
+
+function downloadJSON() {
+  const p = buildPayload();
+  const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${p.meta.session_id}_2afc.json`; a.click();
+}
+function copyWeChat() {
+  const box = document.getElementById('summaryBox');
+  box.select(); box.setSelectionRange(0, 99999);
+  navigator.clipboard?.writeText(box.value).then(() => {
+    document.getElementById('copyStatus').textContent = '✔ 已复制！请返回微信直接粘贴发送即可！';
+  }).catch(() => {
+    document.execCommand('copy');
+    document.getElementById('copyStatus').textContent = '✔ 已复制文本！';
+  });
+}
+</script>
+</body>
+</html>
