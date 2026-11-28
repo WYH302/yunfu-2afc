@@ -62,47 +62,49 @@
   .ctrl-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
   .ctrl-btn.compare { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-  /* Responsive Full-Bleed Grid: Side-by-side on Desktop (>960px), Giant Full-Width Stack on Phone! */
-  .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 14px; }
-  .ab-grid.stacked { grid-template-columns: 1fr; max-width: 1460px; margin-left: auto; margin-right: auto; }
+  /* ALWAYS Ultra-Large Full-Width Vertical Stack (方案 A on top, 方案 B right below) */
+  .ab-grid { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1460px; margin: 10px auto 18px; }
   @media (max-width: 960px) {
     .wrap { padding: 6px 6px 36px; }
     .card { padding: 12px 10px; border-radius: 10px; }
     .form-grid { grid-template-columns: 1fr; }
-    .ab-grid { grid-template-columns: 1fr; gap: 10px; }
+    .ab-grid { grid-template-columns: 1fr; gap: 12px; }
     .desktop-only { display: none !important; }
     .trial-title { font-size: 17px; }
   }
 
   .ab-box {
-    border: 3px solid var(--border); border-radius: 12px; padding: 6px; background: #f8fafc;
+    border: 3px solid var(--border); border-radius: 12px; padding: 8px; background: #f8fafc;
     cursor: pointer; transition: all 0.15s ease;
   }
   .ab-box.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(29,78,216,0.16); }
-  .ab-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding: 2px 4px; }
-  .ab-label { font-weight: 800; font-size: 17px; color: #0f172a; }
+  .ab-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 2px 6px; }
+  .ab-label { font-weight: 800; font-size: 19px; color: #0f172a; }
   .ab-box.selected .ab-label { color: var(--accent); }
   .img-stage { position: relative; overflow: hidden; border-radius: 8px; background: #1e293b; border: 1px solid #94a3b8; }
   .ab-box img { width: 100%; height: auto; display: block; }
   .zoom-btn {
-    font-size: 13.5px; font-weight: 700; color: #fff; background: #1e293b;
-    border: none; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+    font-size: 14px; font-weight: 700; color: #fff; background: #1e293b;
+    border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer;
   }
 
+  /* ALWAYS Vertical Top-to-Bottom Question Stack (clean, readable, zero wrapping chaos) */
   .q-panel {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;
-    padding: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+    display: flex; flex-direction: column; gap: 18px; max-width: 1460px; margin: 0 auto;
+    padding: 16px 18px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
   }
-  .q-block { display: flex; flex-direction: column; gap: 8px; }
-  .q-title { font-size: 15px; font-weight: 800; color: #0f172a; }
-  .opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .q-block { display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px dashed #cbd5e1; }
+  .q-block:last-child { padding-bottom: 0; border-bottom: none; }
+  .q-title { font-size: 17px; font-weight: 800; color: #0f172a; }
+  .q-hint { font-size: 14px; color: #475569; line-height: 1.5; margin-top: -3px; }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
   .opt-chip {
-    padding: 10px 14px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff;
-    font-size: 15px; font-weight: 700; cursor: pointer; user-select: none; min-height: 44px;
+    padding: 11px 18px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff;
+    font-size: 15.5px; font-weight: 700; cursor: pointer; user-select: none; min-height: 46px;
     display: inline-flex; align-items: center;
   }
   .opt-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; max-width: 1460px; margin: 16px auto 0; }
 
   /* Full-screen touch/zoom lightbox */
   .modal {
@@ -140,39 +142,39 @@
 <div class="wrap">
   <div id="introWrap" class="intro-wrap">
     <div class="header">
-      <h1>云浮天然石材排板工艺双盲评估</h1>
-      <p>师傅您好！手机点开即可直接看图评选，全程约 <strong>3 分钟</strong>。系统将以<strong>随机顺序</strong>展示 8 组天然石材的两种排版方案（<strong>两套方案出材率完全一致</strong>，已隐去所有算法名称）。请凭车间实操经验，选出纹路更连贯、更好切、更能卖高价的方案。</p>
+      <h1>云浮石材排板看图评选（共 8 组，约 3 分钟）</h1>
+      <p>师傅您好！感谢抽空帮忙把关！下面一共有 <strong>8 块石材大板</strong>，每块板都做了 <strong>方案 A</strong> 和 <strong>方案 B</strong> 两种排法（<strong>两套排法切出来的料是一样多的</strong>，顺序完全随机打乱）。请您按平时厂里切板、给客户交货的真实经验，挑出更好看、更好切、更能卖上价的那一套。</p>
       <div class="badge-row">
-        <span class="pill">手机微信直接点开</span>
-        <span class="pill">大图高清 · 支持双指放大</span>
-        <span class="pill">点完自动提交回收</span>
+        <span class="pill">上下超大满屏大图</span>
+        <span class="pill">能看干铺效果 · 也能看大板怎么切</span>
+        <span class="pill">点完一键复制或截屏发微信就行</span>
       </div>
     </div>
 
     <div id="introCard" class="card">
-      <h2 style="margin:0 0 8px;font-size:18px;">填一下称呼和工龄即可开始（支持匿名）</h2>
+      <h2 style="margin:0 0 8px;font-size:18px;">先简单填一下称呼和干石材几年（随便写个代号也行）</h2>
       <div class="form-grid">
         <div>
-          <label class="fld">您的称呼或代号</label>
+          <label class="fld">怎么称呼您（如：陈师傅 / 匿名01）</label>
           <input id="expName" type="text" placeholder="例如：陈师傅 / 匿名01" />
         </div>
         <div>
-          <label class="fld">主要岗位</label>
+          <label class="fld">平时主要做什么活</label>
           <select id="expRole">
-            <option value="资深排板师/工艺师傅">资深排板师 / 工艺师傅</option>
-            <option value="石材厂负责人/老板">石材厂负责人 / 老板</option>
-            <option value="桥切/五轴水刀机台技师">桥切 / 五轴水刀机台技师</option>
-            <option value="高端石材设计师/销售总监">高端石材设计师 / 销售总监</option>
-            <option value="其他石材从业者">其他石材从业者</option>
+            <option value="资深排板师/工艺师傅">排板师傅 / 工艺师傅</option>
+            <option value="石材厂负责人/老板">石材厂老板 / 厂长</option>
+            <option value="桥切/五轴水刀机台技师">桥切 / 水刀开机师傅</option>
+            <option value="高端石材设计师/销售总监">石材销售 / 设计师</option>
+            <option value="其他石材从业者">其他石材同行</option>
           </select>
         </div>
         <div>
-          <label class="fld">石材行业工龄（年）</label>
+          <label class="fld">干石材这行几年了（年）</label>
           <input id="expYears" type="number" min="0" max="60" value="8" />
         </div>
       </div>
       <div style="margin-top:16px;">
-        <button id="startBtn" class="btn btn-full" onclick="startTest()">开始看图评估（共 8 组） →</button>
+        <button id="startBtn" class="btn btn-full" onclick="startTest()">开始看图挑排板（共 8 组） →</button>
       </div>
     </div>
   </div>
@@ -180,7 +182,7 @@
   <!-- Trial View -->
   <div id="trialCard" class="card hidden">
     <div class="progress-bar"><div id="progFill" class="progress-fill" style="width:0%"></div></div>
-    <div class="top-bar">
+    <div class="top-bar" style="max-width:1460px;margin-left:auto;margin-right:auto;">
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span id="trialCounter" style="background:#1d4ed8;color:#fff;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:800;"></span>
@@ -189,26 +191,24 @@
         <div id="trialOrder" class="trial-sub"></div>
       </div>
       <div class="view-controls">
-        <button id="modeDryBtn" class="ctrl-btn active" onclick="setImgMode('dry')">🖼 干铺成品图</button>
-        <button id="modeOvBtn" class="ctrl-btn" onclick="setImgMode('ov')">📐 大板下料图</button>
-        <button id="layoutSideBtn" class="ctrl-btn active desktop-only" onclick="setLayout('side')">左右并排</button>
-        <button id="layoutStackBtn" class="ctrl-btn desktop-only" onclick="setLayout('stack')">上下超大满屏</button>
-        <button class="ctrl-btn compare" onclick="openZoom('A', false)">🔍 全屏 A/B 切换放大</button>
+        <button id="modeDryBtn" class="ctrl-btn active" onclick="setImgMode('dry')">🖼 看干铺成品效果</button>
+        <button id="modeOvBtn" class="ctrl-btn" onclick="setImgMode('ov')">📐 看大板怎么切</button>
+        <button class="ctrl-btn compare" onclick="openZoom('A', false)">🔍 全屏 A/B 闪切对比</button>
       </div>
     </div>
 
     <div id="abGrid" class="ab-grid">
       <div id="boxA" class="ab-box" onclick="chooseSide('A')">
         <div class="ab-head">
-          <span class="ab-label">方案 A（点图选中）</span>
-          <button class="zoom-btn" onclick="event.stopPropagation(); openZoom('A', false)">🔍 放大看细节</button>
+          <span class="ab-label">方案 A（直接点图就选中 A）</span>
+          <button class="zoom-btn" onclick="event.stopPropagation(); openZoom('A', false)">🔍 全屏放大看 A</button>
         </div>
         <div class="img-stage"><img id="imgA" alt="方案A" loading="eager" /></div>
       </div>
       <div id="boxB" class="ab-box" onclick="chooseSide('B')">
         <div class="ab-head">
-          <span class="ab-label">方案 B（点图选中）</span>
-          <button class="zoom-btn" onclick="event.stopPropagation(); openZoom('B', false)">🔍 放大看细节</button>
+          <span class="ab-label">方案 B（直接点图就选中 B）</span>
+          <button class="zoom-btn" onclick="event.stopPropagation(); openZoom('B', false)">🔍 全屏放大看 B</button>
         </div>
         <div class="img-stage"><img id="imgB" alt="方案B" loading="eager" /></div>
       </div>
@@ -216,34 +216,37 @@
 
     <div class="q-panel">
       <div class="q-block">
-        <div class="q-title">1. 哪套方案纹路更连贯、主纹更居中、踏步更顺纹？（必选）</div>
+        <div class="q-title">1. 上面方案 A 和方案 B，您觉得哪一套更好看、更像精品？（必选）</div>
+        <div class="q-hint">主要看三点：① 背景墙/台面拼缝那儿纹路有没有连上、不断层；② 最好看的主花纹是不是留在最显眼的位置；③ 踏步板/长条板是不是顺着石纹切、没有横切断纹。</div>
         <div class="opt-row">
-          <div id="prefA" class="opt-chip" onclick="chooseSide('A')">✔ 方案 A 更优</div>
-          <div id="prefB" class="opt-chip" onclick="chooseSide('B')">✔ 方案 B 更优</div>
+          <div id="prefA" class="opt-chip" onclick="chooseSide('A')">✔ 选 方案 A 更好</div>
+          <div id="prefB" class="opt-chip" onclick="chooseSide('B')">✔ 选 方案 B 更好</div>
         </div>
       </div>
       <div class="q-block">
-        <div class="q-title">2. 所选方案在工厂出货价上大概能多卖多少？（必选）</div>
+        <div class="q-title">2. 您选的这套方案，比起另一套，出厂大概能多卖多少钱？（必选）</div>
+        <div class="q-hint">两套方案用的石料面积是一样的，按咱们云浮工厂卖给客户/工程的实际行情估一下就行。</div>
         <div class="opt-row" id="wtpRow">
-          <div class="opt-chip" onclick="chooseWtp('0% (无明显差价)')">0%（无差价）</div>
-          <div class="opt-chip" onclick="chooseWtp('+10%~20%')">+10% ~ 20%</div>
-          <div class="opt-chip" onclick="chooseWtp('+30%~50%')">+30% ~ 50%</div>
-          <div class="opt-chip" onclick="chooseWtp('+50%以上 (工程精品价)')">+50% 以上</div>
+          <div class="opt-chip" onclick="chooseWtp('0% (无明显差价)')">差不多，卖不出差价（0%）</div>
+          <div class="opt-chip" onclick="chooseWtp('+10%~20%')">能多卖一点（+10%～20%）</div>
+          <div class="opt-chip" onclick="chooseWtp('+30%~50%')">明显更好卖（+30%～50%）</div>
+          <div class="opt-chip" onclick="chooseWtp('+50%以上 (工程精品价)')">精品大板价（+50% 以上）</div>
         </div>
       </div>
       <div class="q-block">
-        <div class="q-title">3. 所选方案在桥切/水刀车间的实际加工难度？（必选）</div>
+        <div class="q-title">3. 您选的这套方案，拿到厂里桥切/水刀机上好不好切？（必选）</div>
+        <div class="q-hint">主要看刀路顺不顺手、裂纹和边角避开得安不安全、切起来容不容易崩边费工（可点上方“看大板怎么切”确认）。</div>
         <div class="opt-row" id="fabRow">
-          <div class="opt-chip" onclick="chooseFab('可直接下料生产')">可直接下料生产</div>
-          <div class="opt-chip" onclick="chooseFab('微调余量后可生产')">微调余量后可生产</div>
-          <div class="opt-chip" onclick="chooseFab('加工难度较大')">加工难度较大</div>
+          <div class="opt-chip" onclick="chooseFab('可直接下料生产')">很好切，直接上机下料</div>
+          <div class="opt-chip" onclick="chooseFab('微调余量后可生产')">稍微调一下刀缝/余量就能切</div>
+          <div class="opt-chip" onclick="chooseFab('加工难度较大')">不太好切，容易崩边或费工</div>
         </div>
       </div>
     </div>
 
     <div class="nav-row">
-      <button id="prevBtn" class="btn btn-sec" onclick="prevTrial()">← 上一组</button>
-      <button id="nextBtn" class="btn" onclick="nextTrial()" disabled>下一组 →</button>
+      <button id="prevBtn" class="btn btn-sec" onclick="prevTrial()">← 返回上一组</button>
+      <button id="nextBtn" class="btn" onclick="nextTrial()" disabled>看下一组 →</button>
     </div>
   </div>
 
@@ -387,7 +390,8 @@ function syncSelectionUI() {
     el.classList.toggle('active', !!(r.wtp_premium && oc.includes(`'${r.wtp_premium}'`)));
   });
   document.querySelectorAll('#fabRow .opt-chip').forEach(el => {
-    el.classList.toggle('active', r.fabricability && el.textContent === r.fabricability);
+    const oc = el.getAttribute('onclick') || '';
+    el.classList.toggle('active', !!(r.fabricability && oc.includes(`'${r.fabricability}'`)));
   });
   document.getElementById('nextBtn').disabled = !(r.chosen_side && r.wtp_premium && r.fabricability);
 }
