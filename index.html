@@ -146,7 +146,7 @@
       <p>师傅您好！感谢抽空帮忙把关！下面一共有 <strong>8 块石材大板</strong>，每块板都做了 <strong>方案 A</strong> 和 <strong>方案 B</strong> 两种排法（<strong>两套排法切出来的料是一样多的</strong>，顺序完全随机打乱）。请您按平时厂里切板、给客户交货的真实经验，挑出更好看、更好切、更能卖上价的那一套。</p>
       <div class="badge-row">
         <span class="pill">上下超大满屏大图</span>
-        <span class="pill">能看干铺效果 · 也能看大板怎么切</span>
+        <span class="pill">每组 2 张高清成品对比</span>
         <span class="pill">点完一键复制或截屏发微信就行</span>
       </div>
     </div>
@@ -190,11 +190,6 @@
         </div>
         <div id="trialOrder" class="trial-sub"></div>
       </div>
-      <div class="view-controls">
-        <button id="modeDryBtn" class="ctrl-btn active" onclick="setImgMode('dry')">🖼 看干铺成品效果</button>
-        <button id="modeOvBtn" class="ctrl-btn" onclick="setImgMode('ov')">📐 看大板怎么切</button>
-        <button class="ctrl-btn compare" onclick="openZoom('A', false)">🔍 全屏 A/B 闪切对比</button>
-      </div>
     </div>
 
     <div id="abGrid" class="ab-grid">
@@ -235,7 +230,7 @@
       </div>
       <div class="q-block">
         <div class="q-title">3. 您选的这套方案，拿到厂里桥切/水刀机上好不好切？（必选）</div>
-        <div class="q-hint">主要看刀路顺不顺手、裂纹和边角避开得安不安全、切起来容不容易崩边费工（可点上方“看大板怎么切”确认）。</div>
+        <div class="q-hint">主要看刀路顺不顺手、裂纹和边角避开得安不安全、切起来容不容易崩边费工。</div>
         <div class="opt-row" id="fabRow">
           <div class="opt-chip" onclick="chooseFab('可直接下料生产')">很好切，直接上机下料</div>
           <div class="opt-chip" onclick="chooseFab('微调余量后可生产')">稍微调一下刀缝/余量就能切</div>
@@ -274,9 +269,6 @@
     <div class="modal-controls">
       <button id="mBtnA" class="m-btn" onclick="setModalSide('A')">看 方案 A</button>
       <button id="mBtnB" class="m-btn" onclick="setModalSide('B')">看 方案 B</button>
-      <button id="mBtnDual" class="m-btn desktop-only" onclick="setModalSide('DUAL')">并排对比</button>
-      <button id="mBtnDry" class="m-btn" onclick="setModalImgMode('dry')">干铺图</button>
-      <button id="mBtnOv" class="m-btn" onclick="setModalImgMode('ov')">大板图</button>
       <button class="m-btn" onclick="stepZoom(-30)">－</button>
       <button id="zoomPctLbl" class="m-btn" onclick="resetZoom()">100%</button>
       <button class="m-btn" onclick="stepZoom(30)">＋</button>
@@ -415,26 +407,16 @@ function resetZoom() { zoomPct = 100; renderModal(); }
 
 function renderModal() {
   const t = trials[idx];
-  document.getElementById('modalTitle').textContent = `${t.title_cn}（${imgMode === 'dry' ? '干铺成品' : '大板排版'}）`;
+  document.getElementById('modalTitle').textContent = `${t.title_cn}（全屏放大）`;
   document.getElementById('mBtnA').classList.toggle('active', modalSide === 'A');
   document.getElementById('mBtnB').classList.toggle('active', modalSide === 'B');
-  document.getElementById('mBtnDual').classList.toggle('active', modalSide === 'DUAL');
-  document.getElementById('mBtnDry').classList.toggle('active', imgMode === 'dry');
-  document.getElementById('mBtnOv').classList.toggle('active', imgMode === 'ov');
   document.getElementById('zoomPctLbl').textContent = zoomPct + '%';
   const body = document.getElementById('modalBody');
-  if (modalSide === 'DUAL') {
-    body.innerHTML = `<div class="modal-dual">
-      <div><div class="m-cap">方案 A</div><img src="${currentSrc('A')}" /></div>
-      <div><div class="m-cap">方案 B</div><img src="${currentSrc('B')}" /></div>
-    </div>`;
-  } else {
-    const wStyle = (zoomPct === 100) ? 'max-width:98vw;max-height:82vh;width:auto;height:auto;' : `width:${Math.round(9.5 * zoomPct)}px;height:auto;`;
-    body.innerHTML = `<div class="modal-single" style="text-align:center;">
-      <div style="color:#93c5fd;font-size:15px;font-weight:800;margin-bottom:6px;">当前查看：方案 ${modalSide}（点上方“看 方案 A / B”一键切换对比）</div>
-      <img src="${currentSrc(modalSide)}" style="${wStyle}" />
-    </div>`;
-  }
+  const wStyle = (zoomPct === 100) ? 'max-width:98vw;max-height:82vh;width:auto;height:auto;' : `width:${Math.round(9.5 * zoomPct)}px;height:auto;`;
+  body.innerHTML = `<div class="modal-single" style="text-align:center;">
+    <div style="color:#93c5fd;font-size:15px;font-weight:800;margin-bottom:6px;">当前查看：方案 ${modalSide}（点上方“看 方案 A / B”一键切换）</div>
+    <img src="${currentSrc(modalSide)}" style="${wStyle}" />
+  </div>`;
 }
 
 document.addEventListener('keydown', (e) => {
